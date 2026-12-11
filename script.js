@@ -816,11 +816,16 @@ function fitPages() {
     if (!sec.clientHeight) return;
     const inner = sec.querySelector('.page-inner');
     if (!inner) return; // AI 아트 페이지는 내용 없이 이미지만
-    let z = 1;
+    // 위쪽 여백(메뉴 줄 아래)은 축소되지 않도록 줌 값으로 보정
+    const pad = Math.max(90, sec.clientHeight * 0.2);
+    // 기준: 원래 16:9 화면(1000 x 562)에서의 글자 크기. 화면이 커지면 글자도 같이 커짐
+    let z = Math.min(2, Math.min(sec.clientWidth / 1000, sec.clientHeight / 562));
     inner.style.zoom = z;
+    inner.style.paddingTop = (pad / z) + 'px';
     while (sec.scrollHeight > sec.clientHeight + 2 && z > 0.5) {
       z = +(z - 0.03).toFixed(2);
       inner.style.zoom = z;
+      inner.style.paddingTop = (pad / z) + 'px';
     }
   });
 }
