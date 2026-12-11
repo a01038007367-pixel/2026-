@@ -1,0 +1,1086 @@
+/* ===== 기본 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #555;
+  font-family: 'Noto Sans KR', sans-serif;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.screen {
+  width: 100%;
+  max-width: 1000px;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== 뷰 전환 ===== */
+.view {
+  display: none;
+  position: absolute;
+  inset: 0;
+  flex-direction: column;
+  padding: 40px 60px;
+  animation: fadeIn 0.4s ease;
+}
+
+.view.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ===== 첫 화면 ===== */
+.hero {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.logo {
+  font-family: 'Metal Mania', cursive;
+  font-size: 64px;
+  font-weight: normal;
+  letter-spacing: 2px;
+}
+
+.sub {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 50px;
+  padding: 0 40px;
+}
+
+.card {
+  flex: 1;
+  max-width: 280px;
+  text-decoration: none;
+  color: #fff;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 3px solid #ddd;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover .thumb {
+  border-color: #fff;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* 썸네일 배경: 나중에 실제 이미지로 교체 가능
+   예) background: url('images/shutter.jpg') center/cover; */
+.thumb-production {
+  background: radial-gradient(circle at center, #3d8a5c 0%, #163a25 70%, #0a1a10 100%);
+}
+
+.thumb-portfolio {
+  background:
+    radial-gradient(circle at 20% 30%, #9fbfa8 0 12px, transparent 13px),
+    radial-gradient(circle at 80% 70%, #8fb39c 0 14px, transparent 15px),
+    radial-gradient(circle at 70% 20%, #7aa388 0 10px, transparent 11px),
+    #111;
+}
+
+.thumb-contact {
+  background: #2d4a35;
+}
+
+.thumb-title {
+  font-family: 'Metal Mania', cursive;
+  font-size: 18px;
+  color: #fff;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.8);
+}
+
+.thumb-title.big {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 44px;
+  font-weight: 300;
+}
+
+.contact-info {
+  font-size: 9px;
+  line-height: 1.6;
+  text-align: left;
+  font-family: monospace;
+  align-self: flex-end;
+  margin: 0 16px 14px;
+}
+
+.contact-info p {
+  margin: 0;
+}
+
+.card-label {
+  margin-top: 14px;
+  font-family: 'Metal Mania', cursive;
+  font-size: 18px;
+  font-weight: normal;
+}
+
+.footer {
+  margin-top: auto;
+  text-align: center;
+  font-size: 12px;
+  color: #ccc;
+  padding-bottom: 10px;
+}
+
+/* ===== Production: 전체 화면 스크롤 ===== */
+.view.full {
+  padding: 0;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  background: #000;
+  scrollbar-width: none;
+}
+
+.view.full::-webkit-scrollbar {
+  display: none;
+}
+
+.prod-hero {
+  scroll-snap-align: start;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  flex-shrink: 0;
+  background: url('images/shutter.png') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 스크롤하면 점점 어두워지는 오버레이 */
+.dim {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: var(--dim, 0);
+  pointer-events: none;
+  transition: opacity 0.1s linear;
+}
+
+/* 분석 화면: 검은 상태에서 점점 밝아짐 */
+.dim-analyze {
+  opacity: var(--dim2, 1);
+}
+
+.prod-title {
+  position: relative;
+  font-family: 'Metal Mania', cursive;
+  font-size: 56px;
+  font-weight: normal;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+}
+
+.chevron {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  rotate: 45deg;
+  translate: -50% -50%;
+  opacity: 0.8;
+}
+
+.prod-analyze {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  flex-shrink: 0;
+  background: url('images/plastic.png') center/cover no-repeat;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+/* 상단 가로선 */
+.analyze-line {
+  position: absolute;
+  top: 9.9%;
+  left: 3%;
+  right: 3%;
+  height: 1px;
+  background: #ccc;
+}
+
+/* 상단 메뉴: 고정 너비 칸에 가운데 정렬 → 언어가 바뀌어도 위치 고정, 글자 겹침 없음 */
+.analyze-nav {
+  position: absolute;
+  top: 15%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: center;
+}
+.analyze-nav span {
+  flex: 0 0 160px;
+  text-align: center;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* 가운데: 숫자 + 분석 + ANALYZE */
+.analyze-main {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.analyze-num {
+  font-family: 'Metal Mania', cursive;
+  font-size: 36px;
+  line-height: 1;
+  color: #fff;
+}
+
+.analyze-kicker {
+  color: #d8e04a;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.analyze-title {
+  font-family: 'Metal Mania', cursive;
+  font-size: 48px;
+  line-height: 1;
+  font-weight: normal;
+}
+
+/* 분석 화면 하단 화살표 (장식용) */
+.chevron-static {
+  position: absolute;
+  top: 90.9%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: translate(-50%, -50%) rotate(45deg);
+  opacity: 0.8;
+}
+
+/* ===== 오른쪽 도구 버튼 ===== */
+.side-tools {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  z-index: 10;
+}
+
+.tool-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-family: inherit;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.tool-btn:hover {
+  opacity: 1;
+}
+
+/* ===== 상세 섹션 공통 (Portfolio, Contact) ===== */
+.view-content {
+  margin-top: 30px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.view-title {
+  font-family: 'Metal Mania', cursive;
+  font-size: 48px;
+  font-weight: normal;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.work-item {
+  aspect-ratio: 16 / 9;
+  border: 2px solid #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  color: #ccc;
+  transition: border-color 0.2s ease;
+}
+
+.work-item:hover {
+  border-color: #fff;
+}
+
+.contact-list {
+  list-style: none;
+  max-width: 500px;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 2.4;
+}
+
+.contact-list li span {
+  display: inline-block;
+  width: 90px;
+  color: #888;
+  font-family: monospace;
+}
+
+/* 작은 화면 대응 */
+@media (max-width: 700px) {
+  .menu {
+    flex-direction: column;
+    align-items: center;
+  }
+  .card {
+    width: 100%;
+  }
+  .logo {
+    font-size: 44px;
+  }
+  .view {
+    padding: 30px 24px;
+  }
+  .view.full {
+    padding: 0;
+  }
+}
+
+/* ===== 분석 상단 메뉴 (스크롤 시 고정) ===== */
+.analyze-header {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.analyze-header.show {
+  visibility: visible;
+  opacity: 1;
+}
+.analyze-nav span {
+  opacity: 0.5;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.3s ease;
+}
+.analyze-nav span.on {
+  opacity: 1;
+}
+
+/* ===== 분석 콘텐츠 페이지 (스토리 / 캐릭터 / 시공간) ===== */
+.page {
+  position: relative;
+  flex-shrink: 0;
+  min-height: 100%;
+  padding: 90px 70px 50px;
+  background: url('images/plastic.png') center/cover no-repeat;
+  color: #fff;
+}
+.page.dark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+}
+.page > * {
+  position: relative;
+}
+.page-head {
+  font-size: 12px;
+  color: #9fd5ad;
+  margin-bottom: 14px;
+}
+.page-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 26px;
+}
+.story-text p {
+  font-size: 12px;
+  line-height: 1.8;
+  max-width: 80%;
+  margin-bottom: 18px;
+}
+.story-head {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 60px;
+}
+.entries {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px 56px;
+}
+.entries.one {
+  grid-template-columns: 1fr;
+  max-width: 46%;
+}
+.entries.one.bar {
+  max-width: 80%;
+  border-left: 2px solid #fff;
+  padding-left: 14px;
+}
+.entry h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.entry .tag {
+  font-size: 11px;
+  color: #9fd5ad;
+  margin-bottom: 10px;
+}
+.entry .body {
+  font-size: 11px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+.entry .keys {
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 14px;
+}
+.entry .keys::before {
+  content: '→ ';
+  font-weight: 400;
+}
+.page-foot {
+  margin-top: 40px;
+  font-size: 11px;
+  color: #ccc;
+}
+
+/* ===== 분석 페이지: 한 화면씩 꽉 차게 (스냅) ===== */
+.page {
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+.page-inner {
+  position: relative;
+  z-index: 1;
+  padding: 90px 70px 50px;
+}
+
+/* ===== 분석 배경: 하나의 비닐 배경이 전체에 고정, 페이지는 투명 ===== */
+.analyze-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url('images/plastic.png') center/cover no-repeat;
+  display: none;
+}
+.analyze-bg.on {
+  display: block;
+}
+.analyze-shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 1;
+}
+.view.full {
+  background: transparent;
+  z-index: 1;
+}
+.prod-analyze,
+.page {
+  background: none;
+}
+.page.dark::before {
+  display: none;
+}
+
+/* 스토리텔링 구간의 밝은 회녹색 막 (캡처 색 rgb(98,136,111) 를 50%로 올린 값) */
+.analyze-tint {
+  position: absolute;
+  inset: 0;
+  background: rgb(98, 136, 111);
+  opacity: 0;
+}
+
+/* ===== 해석 페이지 ===== */
+.analyze-tint {
+  transition: opacity 0.4s ease, background 0.4s ease;
+}
+.ip-text {
+  margin-top: 30%;
+}
+.ip-text p,
+.ip-p {
+  font-size: 12px;
+  line-height: 1.8;
+  max-width: 80%;
+  margin-bottom: 16px;
+}
+.ip-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #9fd5ad;
+  margin-bottom: 18px;
+}
+.ip-title.big {
+  font-size: 24px;
+  margin-top: 26px;
+}
+.ip-sub {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 26px 0 10px;
+}
+.hl {
+  background: rgba(159, 213, 173, 0.35);
+  padding: 0 3px;
+}
+.hl2 {
+  color: #d8e04a;
+  font-weight: 700;
+}
+.ip-kw {
+  margin-top: 40px;
+  font-size: 12px;
+  line-height: 2.1;
+}
+.kw-row {
+  display: flex;
+  gap: 40px;
+}
+.kw-k {
+  width: 110px;
+  color: #fff;
+}
+.kw-v {
+  font-weight: 700;
+}
+.kw-line {
+  margin: 36px 0 0;
+  border: none;
+  border-top: 1px solid #aaa;
+  width: 90%;
+}
+.ip-full .page-inner {
+  height: 100%;
+  padding: 0;
+}
+.scale {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.sc-axis-h {
+  position: absolute;
+  left: 9%;
+  width: 30%;
+  top: 50%;
+  height: 1px;
+  background: #aaa;
+}
+.sc-axis-v {
+  position: absolute;
+  left: 24.3%;
+  top: 30%;
+  width: 1px;
+  height: 41%;
+  background: #aaa;
+}
+.sc-lbl {
+  position: absolute;
+  font-size: 12px;
+  color: #fff;
+  white-space: nowrap;
+}
+.sc-bold {
+  font-weight: 700;
+}
+.sc-sw {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+}
+.sc-img {
+  position: absolute;
+  width: 80px;
+  height: 82px;
+  object-fit: cover;
+}
+.sc-title {
+  position: absolute;
+  left: 11%;
+  top: 80%;
+  margin: 0;
+  color: #9fd5ad;
+  font-size: 16px;
+}
+
+/* 해석 언어 페이지: 캡처 배치에 맞춤 */
+.ip-page2 {
+  margin-top: 72px;
+  margin-left: -14px;
+  padding-right: 18%;
+}
+.ip-page2 .ip-title {
+  color: #a8d8b5;
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+.ip-page2 .ip-p {
+  font-size: 11px;
+  line-height: 1.7;
+  max-width: 100%;
+  margin-bottom: 14px;
+}
+.ip-page2 .ip-sub {
+  font-size: 14px;
+  margin: 22px 0 12px;
+}
+.ip-page2 .hl {
+  background: rgba(190, 235, 200, 0.55);
+  color: #fff;
+  padding: 0 2px;
+}
+
+/* ===== 디자인 유니버스 ===== */
+.analyze-nav.nav-7 {
+  left: 4%;
+  right: 4%;
+}
+.analyze-nav.nav-7 span {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+.dsn-quote {
+  font-size: 22px;
+  font-weight: 700;
+  color: #b4f5c8;
+  margin-bottom: 18px;
+}
+.dsn-page {
+  max-width: 88%;
+  margin-top: 40px;
+}
+.dsn-h {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.dsn-h.big {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #a8f0c0;
+  margin-bottom: 14px;
+}
+.dsn-h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 16px 0 8px;
+}
+.dsn-sub {
+  font-size: 12px;
+  font-weight: 700;
+  margin: 10px 0 4px 18px;
+}
+.dsn-sub.green { color: #a8d8b5; }
+.dsn-sub.orange { color: #e09a52; }
+.dsn-ul {
+  list-style: disc;
+  padding-left: 40px;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+.dsn-ul li {
+  margin-bottom: 2px;
+}
+.dsn-p {
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 14px 0;
+}
+.dsn-wide {
+  max-width: 100%;
+}
+.dsn-dense {
+  font-size: 11px;
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+.dsn-en {
+  font-size: 11.5px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.dsn-yellow {
+  color: #d8e04a;
+  font-size: 13px;
+  margin-top: 16px;
+}
+.dsn-flow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 18px 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.dsn-list {
+  white-space: nowrap;
+}
+.dsn-line {
+  flex: 1;
+  height: 1px;
+  background: #fff;
+  min-width: 60px;
+}
+.dsn-boxes .dsn-box {
+  border: 1px solid #fff;
+  padding: 4px 10px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.dsn-box.hi {
+  background: #bdf5c9;
+  color: #000;
+}
+.st-row {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 24px;
+}
+.st-k {
+  width: 70px;
+  font-size: 16px;
+  padding-top: 2px;
+}
+.st-v {
+  flex: 1;
+  font-size: 11px;
+}
+.st-v b {
+  font-size: 16px;
+  font-weight: 400;
+}
+.st-sub {
+  font-size: 11px;
+  margin: 4px 0 4px 0;
+}
+.look-row {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 26px;
+}
+.look-k {
+  width: 80px;
+}
+.look-row .dsn-p {
+  margin: 0;
+  max-width: 80%;
+}
+/* 디자인 유니버스 다이어그램 */
+.dg {
+  position: absolute;
+  inset: 0;
+}
+.dg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dg-svg path {
+  fill: none;
+  stroke: rgba(200, 230, 210, 0.7);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.dg-quote {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 33%;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+.dg-lbl,
+.dg-sm,
+.dg-bottom,
+.dg-box {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.dg-lbl {
+  font-size: 13px;
+}
+.dg-sm {
+  font-size: 10px;
+  color: #cfcfcf;
+}
+.dg-box {
+  border: 1px solid #cfe8d6;
+  padding: 4px 12px;
+  font-size: 11px;
+  transform: none;
+}
+.dg-box.hi {
+  background: #bdf5c9;
+  color: #000;
+}
+.dg-bottom {
+  top: 78%;
+  left: 50%;
+  font-size: 16px;
+  font-weight: 700;
+  color: #a8d8b5;
+}
+/* AI 디자인 아트: 캡처 이미지를 전체 화면으로 */
+.ai-art-page {
+  background: url('images/art.png') center/cover no-repeat;
+  overflow: hidden;
+}
+.ai-art-page::before {
+  display: none;
+}
+
+/* ===== 디자인 콘셉트 내용 화면: 글자는 HTML, 크기는 화면 너비(cqw)에 맞춤 ===== */
+.concept-img {
+  container-type: size;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+.ct {
+  position: absolute;
+  margin: 0;
+}
+.ct-title {
+  font-family: 'Metal Mania', cursive;
+  font-weight: 400;
+  font-size: 4.6cqw;
+  line-height: 1;
+  margin: 0 0 1.6cqw;
+  white-space: nowrap;
+}
+.ct-title.orange { color: #e9a261; }
+.ct-title.yellow { color: #f3d34a; }
+.ct-body {
+  font-size: 1.3cqw;
+  line-height: 1.75;
+  margin: 0;
+  white-space: nowrap;
+  text-shadow: 0 0 6px rgba(0,0,0,0.6);
+}
+.ct-body b { font-weight: 700; }
+.ct-body.yellow, .ct-body.yellow b { color: #f3d34a; }
+.ct-r { text-align: right; }
+.ct-center {
+  left: 0; right: 0; top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+}
+.ct-center .ct-title { font-size: 6.2cqw; margin: 0; }
+.ct-center .ct-body { font-size: 1.35cqw; }
+.ct-tr { right: 7%; top: 22%; text-align: right; }
+.ct-tl { left: 7%; top: 19%; }
+.ct-br { right: 7%; bottom: 14%; text-align: right; }
+.ct-br2 { right: 7%; bottom: 30%; text-align: right; }
+.ct-body.orange { color: #e9a261; }
+.ct-bl { left: 7%; bottom: 10%; }
+.ct-low { top: 79%; }
+.ct-body.big {
+  font-size: 1.9cqw;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* ===== 스토리보드 캡션 (사진 위 글자, 화면 너비에 맞춤) ===== */
+.sb-cap {
+  position: absolute;
+  left: 5%; bottom: 4%;
+  width: 78%;
+  color: #fff;
+  text-shadow: 0 0 6px rgba(0,0,0,0.7);
+}
+.sb-title {
+  font-family: 'Metal Mania', cursive;
+  font-weight: 400;
+  font-size: 2.4cqw;
+  line-height: 1.15;
+  margin: 0 0 1cqw;
+}
+.sb-p {
+  font-size: 0.95cqw;
+  line-height: 1.6;
+  margin: 0 0 0.3cqw;
+}
+.sb-tag { font-weight: 700; color: #b9f5cf; }
+
+/* ===== 포트폴리오: 별도 페이지(mint/)를 화면 전체에 넣기 ===== */
+#portfolio {
+  padding: 0;
+}
+.mint-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #0a0a0a;
+}
+
+/* ===== 연락처: 흰 "contact" 글자가 흩어지고 뒷면 정보가 나타남 ===== */
+#contact.contact-view {
+  padding: 0;
+  background: #26473a;
+  overflow: hidden;
+}
+#ctCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.ct-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12%;
+  color: #f2f2ee;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.ct-back.show {
+  opacity: 1;
+}
+.ct-info {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: clamp(13px, 1.4vw, 18px);
+  line-height: 1;
+}
+.ct-info li {
+  display: grid;
+  grid-template-columns: 6.5em 1.2em auto;
+  align-items: baseline;
+  white-space: nowrap;
+  margin-bottom: 1.9em;
+}
+.ct-info li:last-child {
+  margin-bottom: 0;
+}
+.ct-info b {
+  font-weight: 400;
+}
+.ct-sns {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.6vw, 36px);
+}
+.ct-sns a {
+  display: block;
+  width: clamp(34px, 3.6vw, 50px);
+  height: clamp(34px, 3.6vw, 50px);
+  color: #f2f2ee;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.ct-sns a:hover {
+  transform: translateY(-4px);
+  opacity: 0.75;
+}
+.ct-sns svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+@media (max-width: 720px) {
+  .ct-back {
+    flex-direction: column;
+    justify-content: center;
+    gap: 44px;
+    padding: 0 8vw;
+  }
+}
