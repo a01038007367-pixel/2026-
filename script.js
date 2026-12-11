@@ -659,10 +659,27 @@ function renderDesign() {
   });
 }
 
+// 사운드 디자인: TrackList (정사각형 3개를 누르면 해당 트랙 재생, 다시 누르면 정지)
+const TRK_ICON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="trk-play" d="M8 5v14l11-7z"/>' +
+  '<path class="trk-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+const TRACK_HTML =
+  '<div class="trk-shade"></div>' +
+  '<div class="trk">' +
+    '<h2 class="trk-title">TrackList</h2>' +
+    '<button class="trk-sq trk-s1" data-track="track1" aria-pressed="false" aria-label="Track 1">' + TRK_ICON + '</button>' +
+    '<button class="trk-sq trk-s2" data-track="track3" aria-pressed="false" aria-label="Track 3">' + TRK_ICON + '</button>' +
+    '<button class="trk-sq trk-s3" data-track="track4" aria-pressed="false" aria-label="Track 4">' + TRK_ICON + '</button>' +
+    '<div class="trk-cap">' +
+      '<p class="trk-ko">눌러서 사운드를 들어보세요!</p>' +
+      '<p class="trk-en">Sound Design with AI</p>' +
+    '</div>' +
+  '</div>';
+
 const digitalPages = [
   { nav: 'dg1', img: 'dg1.jpg', html: '' },
   { nav: 'dg2', img: 'dg2.jpg', html: '' },
-  { nav: 'dg3', img: 'dg3.jpg', html: '' }
+  { nav: 'dg3', img: 'plastic.png', html: TRACK_HTML }
 ];
 
 const contextPages = [
@@ -1090,4 +1107,72 @@ window.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('hashchange', sync);
   if (window.location.hash === '#contact') sync();
+})();
+
+/* ===== 사운드 디자인 TrackList 플레이어 ===== */
+(function () {
+  let audio = null;
+  let current = null; // 마지막으로 누른 정사각형 (재생 중이거나 일시정지)
+  let io = null;
+
+  function setOn(btn, on) {
+    if (!btn) return;
+    btn.classList.toggle('is-on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  function getAudio() {
+    if (!audio) {
+      audio = new Audio();
+      audio.preload = 'auto';
+      audio.addEventListener('ended', () => setOn(current, false));
+    }
+    return audio;
+  }
+  function startPlay(btn) {
+    const a = getAudio();
+    document.querySelectorAll('.trk-sq').forEach(b => { if (b !== btn) setOn(b, false); });
+    setOn(btn, true);
+    try {
+      const p = a.play();
+      if (p && p.catch) p.catch(() => setOn(btn, false));
+    } catch (e) { setOn(btn, false); }
+    watchPage(btn);
+  }
+  function stopAudio() {
+    try { if (audio) audio.pause(); } catch (e) {}
+    setOn(current, false);
+  }
+  // 사운드 페이지에서 벗어나면(스크롤로 대부분 사라지면) 자동 정지
+  function watchPage(btn) {
+    if (!('IntersectionObserver' in window)) return;
+    const page = btn.closest('.page');
+    if (!page) return;
+    if (!io) {
+      io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (!e.isIntersecting || e.intersectionRatio < 0.3) stopAudio(); });
+      }, { root: btn.closest('#production'), threshold: [0, 0.3] });
+    }
+    io.observe(page);
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target && e.target.closest ? e.target.closest('.trk-sq') : null;
+    if (!btn) return;
+    const a = getAudio();
+    if (btn === current) {
+      if (a.paused) startPlay(btn);
+      else { a.pause(); setOn(btn, false); }
+      return;
+    }
+    current = btn;
+    try {
+      a.pause();
+      a.src = 'audio/' + btn.dataset.track + '.mp3';
+      a.currentTime = 0;
+    } catch (err) { setOn(btn, false); return; }
+    startPlay(btn);
+  });
+
+  window.addEventListener('hashchange', stopAudio);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopAudio(); });
 })();
