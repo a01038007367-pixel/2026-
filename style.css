@@ -1086,3 +1086,94 @@ body {
     padding: 0 8vw;
   }
 }
+
+/* ===== ì‚¬ìš´ë“œ ë””ìžì¸: TrackList ===== */
+.trk-shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 34, 25, 0.72);
+}
+.trk {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.trk-title {
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  white-space: nowrap;
+  font-family: 'Gowun Batang', 'Noto Serif KR', Georgia, serif;
+  font-weight: 700;
+  font-size: 8cqh;
+  line-height: 1;
+  color: #fff;
+}
+.trk-sq {
+  position: absolute;
+  top: 37.7%;
+  width: 40cqh;
+  height: 40cqh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(190, 205, 200, 0.5);
+  cursor: pointer;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.trk-s1 { left: 21.2%; transform: translateX(-50%); }
+.trk-s2 { left: 50%;   transform: translateX(-50%); }
+.trk-s3 { left: 78.8%; transform: translateX(-50%); }
+.trk-sq:hover,
+.trk-sq:focus-visible {
+  background: rgba(205, 220, 215, 0.7);
+  outline: none;
+}
+.trk-sq.is-on {
+  background: rgba(215, 228, 224, 0.75);
+  box-shadow: 0 0 0 1px #fff;
+}
+.trk-sq svg {
+  width: 9cqh;
+  height: 9cqh;
+  fill: #fff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.trk-sq:hover svg,
+.trk-sq:focus-visible svg,
+.trk-sq.is-on svg { opacity: 1; }
+.trk-pause { display: none; }
+.trk-sq.is-on .trk-play { display: none; }
+.trk-sq.is-on .trk-pause { display: inline; }
+.trk-cap {
+  position: absolute;
+  left: 48.5%;
+  top: 85.6%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  white-space: nowrap;
+  color: #fff;
+}
+.trk-ko {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 700;
+  font-size: 2.3cqh;
+  line-height: 1.2;
+}
+.trk-en {
+  margin: 0.6cqh 0 0;
+  font-family: 'Gowun Batang', Georgia, serif;
+  font-size: 2cqh;
+  line-height: 1.2;
+}
+@media (max-aspect-ratio: 1/1) {
+  .trk-title { top: 30%; }
+  .trk-sq { top: 44%; width: 26cqw; height: 26cqw; }
+  .trk-cap { top: 84%; }
+}
