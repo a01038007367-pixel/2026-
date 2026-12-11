@@ -1,4 +1,4 @@
-/* ===== 기본 ===== */
+/* ===== ê¸°ë³¸ ===== */
 * {
   margin: 0;
   padding: 0;
@@ -27,7 +27,7 @@ body {
   overflow: hidden;
 }
 
-/* ===== 뷰 전환 ===== */
+/* ===== ë·° ì „í™˜ ===== */
 .view {
   display: none;
   position: absolute;
@@ -46,7 +46,7 @@ body {
   to   { opacity: 1; }
 }
 
-/* ===== 첫 화면 ===== */
+/* ===== ì²« í™”ë©´ ===== */
 .hero {
   text-align: center;
   margin-top: 40px;
@@ -103,8 +103,8 @@ body {
   box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
 }
 
-/* 썸네일 배경: 나중에 실제 이미지로 교체 가능
-   예) background: url('images/shutter.jpg') center/cover; */
+/* ì¸ë„¤ì¼ ë°°ê²½: ë‚˜ì¤‘ì— ì‹¤ì œ ì´ë¯¸ì§€ë¡œ êµì²´ ê°€ëŠ¥
+   ì˜ˆ) background: url('images/shutter.jpg') center/cover; */
 .thumb-production {
   background: radial-gradient(circle at center, #3d8a5c 0%, #163a25 70%, #0a1a10 100%);
 }
@@ -162,7 +162,7 @@ body {
   padding-bottom: 10px;
 }
 
-/* ===== Production: 전체 화면 스크롤 ===== */
+/* ===== Production: ì „ì²´ í™”ë©´ ìŠ¤í¬ë¡¤ ===== */
 .view.full {
   padding: 0;
   overflow-y: auto;
@@ -189,7 +189,7 @@ body {
   justify-content: center;
 }
 
-/* 스크롤하면 점점 어두워지는 오버레이 */
+/* ìŠ¤í¬ë¡¤í•˜ë©´ ì ì  ì–´ë‘ì›Œì§€ëŠ” ì˜¤ë²„ë ˆì´ */
 .dim {
   position: absolute;
   inset: 0;
@@ -199,7 +199,7 @@ body {
   transition: opacity 0.1s linear;
 }
 
-/* 분석 화면: 검은 상태에서 점점 밝아짐 */
+/* ë¶„ì„ í™”ë©´: ê²€ì€ ìƒíƒœì—ì„œ ì ì  ë°ì•„ì§ */
 .dim-analyze {
   opacity: var(--dim2, 1);
 }
@@ -242,7 +242,7 @@ body {
   scroll-snap-align: start;
 }
 
-/* 상단 가로선 */
+/* ìƒë‹¨ ê°€ë¡œì„  */
 .analyze-line {
   position: absolute;
   top: 9.9%;
@@ -252,7 +252,7 @@ body {
   background: #ccc;
 }
 
-/* 상단 메뉴: 고정 너비 칸에 가운데 정렬 → 언어가 바뀌어도 위치 고정, 글자 겹침 없음 */
+/* ìƒë‹¨ ë©”ë‰´: ê³ ì • ë„ˆë¹„ ì¹¸ì— ê°€ìš´ë° ì •ë ¬ â†’ ì–¸ì–´ê°€ ë°”ë€Œì–´ë„ ìœ„ì¹˜ ê³ ì •, ê¸€ìž ê²¹ì¹¨ ì—†ìŒ */
 .analyze-nav {
   position: absolute;
   top: 15%;
@@ -269,7 +269,7 @@ body {
   white-space: nowrap;
 }
 
-/* 가운데: 숫자 + 분석 + ANALYZE */
+/* ê°€ìš´ë°: ìˆ«ìž + ë¶„ì„ + ANALYZE */
 .analyze-main {
   position: absolute;
   top: 50%;
@@ -303,7 +303,7 @@ body {
   font-weight: normal;
 }
 
-/* 분석 화면 하단 화살표 (장식용) */
+/* ë¶„ì„ í™”ë©´ í•˜ë‹¨ í™”ì‚´í‘œ (ìž¥ì‹ìš©) */
 .chevron-static {
   position: absolute;
   top: 90.9%;
@@ -316,7 +316,7 @@ body {
   opacity: 0.8;
 }
 
-/* ===== 오른쪽 도구 버튼 ===== */
+/* ===== ì˜¤ë¥¸ìª½ ë„êµ¬ ë²„íŠ¼ ===== */
 .side-tools {
   position: absolute;
   right: 24px;
@@ -347,7 +347,7 @@ body {
   opacity: 1;
 }
 
-/* ===== 상세 섹션 공통 (Portfolio, Contact) ===== */
+/* ===== ìƒì„¸ ì„¹ì…˜ ê³µí†µ (Portfolio, Contact) ===== */
 .view-content {
   margin-top: 30px;
   flex: 1;
@@ -398,7 +398,7 @@ body {
   font-family: monospace;
 }
 
-/* 작은 화면 대응 */
+/* ìž‘ì€ í™”ë©´ ëŒ€ì‘ */
 @media (max-width: 700px) {
   .menu {
     flex-direction: column;
@@ -418,7 +418,7 @@ body {
   }
 }
 
-/* ===== 분석 상단 메뉴 (스크롤 시 고정) ===== */
+/* ===== ë¶„ì„ ìƒë‹¨ ë©”ë‰´ (ìŠ¤í¬ë¡¤ ì‹œ ê³ ì •) ===== */
 .analyze-header {
   position: absolute;
   inset: 0;
@@ -442,7 +442,7 @@ body {
   opacity: 1;
 }
 
-/* ===== 분석 콘텐츠 페이지 (스토리 / 캐릭터 / 시공간) ===== */
+/* ===== ë¶„ì„ ì½˜í…ì¸  íŽ˜ì´ì§€ (ìŠ¤í† ë¦¬ / ìºë¦­í„° / ì‹œê³µê°„) ===== */
 .page {
   position: relative;
   flex-shrink: 0;
@@ -516,7 +516,7 @@ body {
   margin-top: 14px;
 }
 .entry .keys::before {
-  content: '→ ';
+  content: 'â†’ ';
   font-weight: 400;
 }
 .page-foot {
@@ -525,7 +525,7 @@ body {
   color: #ccc;
 }
 
-/* ===== 분석 페이지: 한 화면씩 꽉 차게 (스냅) ===== */
+/* ===== ë¶„ì„ íŽ˜ì´ì§€: í•œ í™”ë©´ì”© ê½‰ ì°¨ê²Œ (ìŠ¤ëƒ…) ===== */
 .page {
   height: 100%;
   min-height: 0;
@@ -536,10 +536,10 @@ body {
 .page-inner {
   position: relative;
   z-index: 1;
-  padding: 90px 70px 50px;
+  padding: max(90px, 20vh) 70px 50px;
 }
 
-/* ===== 분석 배경: 하나의 비닐 배경이 전체에 고정, 페이지는 투명 ===== */
+/* ===== ë¶„ì„ ë°°ê²½: í•˜ë‚˜ì˜ ë¹„ë‹ ë°°ê²½ì´ ì „ì²´ì— ê³ ì •, íŽ˜ì´ì§€ëŠ” íˆ¬ëª… ===== */
 .analyze-bg {
   position: absolute;
   inset: 0;
@@ -568,7 +568,7 @@ body {
   display: none;
 }
 
-/* 스토리텔링 구간의 밝은 회녹색 막 (캡처 색 rgb(98,136,111) 를 50%로 올린 값) */
+/* ìŠ¤í† ë¦¬í…”ë§ êµ¬ê°„ì˜ ë°ì€ íšŒë…¹ìƒ‰ ë§‰ (ìº¡ì²˜ ìƒ‰ rgb(98,136,111) ë¥¼ 50%ë¡œ ì˜¬ë¦° ê°’) */
 .analyze-tint {
   position: absolute;
   inset: 0;
@@ -576,7 +576,7 @@ body {
   opacity: 0;
 }
 
-/* ===== 해석 페이지 ===== */
+/* ===== í•´ì„ íŽ˜ì´ì§€ ===== */
 .analyze-tint {
   transition: opacity 0.4s ease, background 0.4s ease;
 }
@@ -689,7 +689,7 @@ body {
   font-size: 16px;
 }
 
-/* 해석 언어 페이지: 캡처 배치에 맞춤 */
+/* í•´ì„ ì–¸ì–´ íŽ˜ì´ì§€: ìº¡ì²˜ ë°°ì¹˜ì— ë§žì¶¤ */
 .ip-page2 {
   margin-top: 72px;
   margin-left: -14px;
@@ -716,7 +716,7 @@ body {
   padding: 0 2px;
 }
 
-/* ===== 디자인 유니버스 ===== */
+/* ===== ë””ìžì¸ ìœ ë‹ˆë²„ìŠ¤ ===== */
 .analyze-nav.nav-7 {
   left: 4%;
   right: 4%;
@@ -855,7 +855,7 @@ body {
   margin: 0;
   max-width: 80%;
 }
-/* 디자인 유니버스 다이어그램 */
+/* ë””ìžì¸ ìœ ë‹ˆë²„ìŠ¤ ë‹¤ì´ì–´ê·¸ëž¨ */
 .dg {
   position: absolute;
   inset: 0;
@@ -913,7 +913,7 @@ body {
   font-weight: 700;
   color: #a8d8b5;
 }
-/* AI 디자인 아트: 캡처 이미지를 전체 화면으로 */
+/* AI ë””ìžì¸ ì•„íŠ¸: ìº¡ì²˜ ì´ë¯¸ì§€ë¥¼ ì „ì²´ í™”ë©´ìœ¼ë¡œ */
 .ai-art-page {
   background: url('images/art.png') center/cover no-repeat;
   overflow: hidden;
@@ -922,7 +922,7 @@ body {
   display: none;
 }
 
-/* ===== 디자인 콘셉트 내용 화면: 글자는 HTML, 크기는 화면 너비(cqw)에 맞춤 ===== */
+/* ===== ë””ìžì¸ ì½˜ì…‰íŠ¸ ë‚´ìš© í™”ë©´: ê¸€ìžëŠ” HTML, í¬ê¸°ëŠ” í™”ë©´ ë„ˆë¹„(cqw)ì— ë§žì¶¤ ===== */
 .concept-img {
   container-type: size;
   background-size: cover;
@@ -973,7 +973,7 @@ body {
   line-height: 1.45;
 }
 
-/* ===== 스토리보드 캡션 (사진 위 글자, 화면 너비에 맞춤) ===== */
+/* ===== ìŠ¤í† ë¦¬ë³´ë“œ ìº¡ì…˜ (ì‚¬ì§„ ìœ„ ê¸€ìž, í™”ë©´ ë„ˆë¹„ì— ë§žì¶¤) ===== */
 .sb-cap {
   position: absolute;
   left: 5%; bottom: 4%;
@@ -995,7 +995,7 @@ body {
 }
 .sb-tag { font-weight: 700; color: #b9f5cf; }
 
-/* ===== 포트폴리오: 별도 페이지(mint/)를 화면 전체에 넣기 ===== */
+/* ===== í¬íŠ¸í´ë¦¬ì˜¤: ë³„ë„ íŽ˜ì´ì§€(mint/)ë¥¼ í™”ë©´ ì „ì²´ì— ë„£ê¸° ===== */
 #portfolio {
   padding: 0;
 }
@@ -1007,7 +1007,7 @@ body {
   background: #0a0a0a;
 }
 
-/* ===== 연락처: 흰 "contact" 글자가 흩어지고 뒷면 정보가 나타남 ===== */
+/* ===== ì—°ë½ì²˜: í° "contact" ê¸€ìžê°€ í©ì–´ì§€ê³  ë’·ë©´ ì •ë³´ê°€ ë‚˜íƒ€ë‚¨ ===== */
 #contact.contact-view {
   padding: 0;
   background: #26473a;
